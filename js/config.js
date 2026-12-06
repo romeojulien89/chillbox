@@ -68,8 +68,8 @@ export const CONFIG = {
   menage: ['Table nettoyée', 'Sol aspiré', 'Micros rangés et chargés', 'Manettes rangées et chargées', 'Poubelle vidée', 'Écran et télécommande vérifiés', 'Clim et lumières remises à zéro'],
 
   // Base de données gratuite Supabase. Vide = mode démo (données gardées dans le navigateur)
-  supabaseUrl: '',
-  supabaseCle: '',
+  supabaseUrl: 'https://wdkubcoootwusguxgsvt.supabase.co',
+  supabaseCle: 'sb_publishable_x2eI8xdo5aG5Swr5xW_3Ug_b5yKmsKn',
 
   // Codes du back-office en mode démo uniquement
   codeDemoGerant: '1234',
