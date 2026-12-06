@@ -23,7 +23,7 @@ function dessinerTarifs() {
   $('extras-liste').innerHTML = CONFIG.options.map(o => `<span>${echap(o.nom)}<b>${prix(o.prix)}</b></span>`).join('');
   if (CONFIG.acompte > 0) {
     $('etape-acompte').textContent = `${prix(CONFIG.acompte)} d'acompte suffisent pour garder votre créneau, le reste se paie sur place.`;
-    $('regles').textContent = `J'accepte les règles : acompte de ${prix(CONFIG.acompte)} pour confirmer, report possible jusqu'à 24 h avant, fin de session à l'heure prévue, matériel à respecter.`;
+    $('regles').innerHTML = `J'accepte les <a href="legal.html#cgv" target="_blank" rel="noopener">conditions de vente</a> : acompte de ${prix(CONFIG.acompte)} pour confirmer, report possible jusqu'à 24 h avant, fin de session à l'heure prévue, matériel à respecter.`;
   } else {
     $('etape-acompte').textContent = 'Le créneau est gardé 30 minutes, le temps de payer depuis votre téléphone.';
   }

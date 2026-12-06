@@ -1,9 +1,16 @@
 {
   "name": "Chill Box by Screen Light",
   "short_name": "Chill Box",
-  "start_url": "index.html",
+  "description": "Box privée et climatisée pour 6 : karaoké, jeu et cinéma à Abidjan.",
+  "lang": "fr",
+  "start_url": "/",
+  "scope": "/",
   "display": "standalone",
   "background_color": "#0B0A12",
   "theme_color": "#0B0A12",
-  "icons": [{ "src": "img/logo.png", "sizes": "600x515", "type": "image/png" }]
+  "icons": [
+    { "src": "/img/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/img/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/img/icon-maskable.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
 }
