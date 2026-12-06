@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Chill Box · Gestion</title>
+<meta name="theme-color" content="#0B0A12">
+<meta name="robots" content="noindex">
+<link rel="icon" href="img/logo.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="bandeau-demo" class="bandeau-demo cache">Mode démo : code gérant 1234, code staff 0000. Les données restent dans ce navigateur. <a href="#" id="reset" style="color:inherit">Remettre les exemples</a></div>
+
+<section class="connexion cache" id="ecran-connexion">
+  <img src="img/logo.png" alt="Screen Light">
+  <h1 style="font-size:22px">Gestion Chill Box</h1>
+  <form class="bloc" id="form-connexion">
+    <label class="champ" id="champ-email"><span>E-mail</span><input name="email" type="email" autocomplete="username"></label>
+    <label class="champ"><span id="lib-mdp">Mot de passe</span><input name="mdp" type="password" autocomplete="current-password" required></label>
+    <button class="btn btn-principal btn-large">Entrer</button>
+    <p class="erreur" id="erreur-connexion"></p>
+  </form>
+</section>
+
+<div class="bo cache" id="appli">
+  <div class="bo-haut">
+    <img src="img/logo.png" alt="">
+    <div class="titre">Gestion Chill Box</div>
+    <button class="btn btn-ligne btn-petit" id="son" title="Activer le son des alertes">🔔 Son</button>
+    <button class="btn btn-ligne btn-petit" id="sortir">Sortir</button>
+  </div>
+  <nav class="onglets" id="onglets">
+    <button class="onglet actif" data-v="jour">Aujourd'hui</button>
+    <button class="onglet" data-v="planning">Planning</button>
+    <button class="onglet" data-v="envoyer">À faire<span class="badge cache" id="nb-envoyer"></span></button>
+    <button class="onglet" data-v="resas">Réservations</button>
+    <button class="onglet" data-v="ajouter">+ Ajouter</button>
+    <button class="onglet" data-v="demandes">Demandes<span class="badge cache" id="nb-demandes"></span></button>
+    <button class="onglet gerant" data-v="clients">Clients</button>
+    <button class="onglet gerant" data-v="codes">Codes et cartes</button>
+    <button class="onglet gerant" data-v="avis">Avis</button>
+    <button class="onglet gerant" data-v="chiffres">Chiffres</button>
+  </nav>
+
+  <section data-vue="jour">
+    <div class="grille2">
+      <div id="session"></div>
+      <div class="bloc"><h3>Programme du jour</h3><div class="liste" id="liste-jour"></div></div>
+      <div class="bloc"><h3>Caisse du jour</h3><div id="caisse-jour"></div></div>
+    </div>
+  </section>
+
+  <section data-vue="planning" class="cache">
+    <div class="nav-jour">
+      <select id="p-box" class="btn btn-ligne btn-petit cache"></select>
+      <button class="btn btn-ligne btn-petit" id="p-avant">‹</button>
+      <div class="titre" id="p-titre"></div>
+      <button class="btn btn-ligne btn-petit" id="p-apres">›</button>
+      <input type="date" id="p-date" class="btn btn-ligne btn-petit" style="padding:7px">
+    </div>
+    <div class="grille2">
+      <div class="bloc"><div class="planning" id="planning"></div></div>
+      <div>
+        <div class="bloc">
+          <h3>Bloquer un créneau</h3>
+          <p class="note" style="margin-top:-6px">Ménage, maintenance, privatisation : personne ne pourra réserver ce créneau.</p>
+          <form id="form-blocage">
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <label class="champ"><span>De</span><input type="time" name="de" step="1800" required></label>
+              <label class="champ"><span>À</span><input type="time" name="a" step="1800" required></label>
+            </div>
+            <label class="champ"><span>Raison</span><input name="raison" placeholder="Maintenance"></label>
+            <button class="btn btn-ligne btn-large">Bloquer</button>
+          </form>
+        </div>
+        <div class="bloc" style="margin-top:16px"><h3>Réservations du jour</h3><div class="liste" id="p-liste"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section data-vue="envoyer" class="cache">
+    <div class="grille2">
+      <div class="bloc"><h3>Paiements à vérifier</h3><p class="note" style="margin-top:-6px">Vérifiez dans l'appli Wave Business que le montant est arrivé avec le bon numéro de réservation, puis validez.</p><div id="a-payer"></div></div>
+      <div class="bloc"><h3>Messages WhatsApp à envoyer</h3><p class="note" style="margin-top:-6px">Un appui ouvre WhatsApp avec le message prêt. Envoyez-le, puis revenez ici.</p><div id="a-envoyer"></div></div>
+    </div>
+  </section>
+
+  <section data-vue="resas" class="cache">
+    <div class="filtres">
+      <input id="r-cherche" placeholder="Nom, téléphone ou numéro">
+      <select id="r-statut"><option value="">Tous les statuts</option></select>
+      <select id="r-periode"><option value="avenir">À venir</option><option value="passe">30 derniers jours</option></select>
+    </div>
+    <div class="liste" id="r-liste"></div>
+  </section>
+
+  <section data-vue="ajouter" class="cache">
+    <div class="bloc" style="max-width:560px">
+      <h3>Réservation par téléphone ou sur place</h3>
+      <form id="form-ajout">
+        <label class="champ"><span>Nom</span><input name="name" required></label>
+        <label class="champ"><span>WhatsApp</span><input name="phone" required inputmode="tel"></label>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+          <label class="champ"><span>Formule</span><select name="formula" id="aj-formule"></select></label>
+          <label class="champ"><span>Personnes</span><select name="guests" id="aj-personnes"></select></label>
+          <label class="champ"><span>Date</span><input type="date" name="date" required></label>
+          <label class="champ"><span>Heure de début</span><input type="time" name="heure" step="1800" required></label>
+          <label class="champ cache" id="aj-box-champ"><span>Box</span><select name="box" id="aj-box"></select></label>
+          <label class="champ"><span>Expérience</span><select name="experience" id="aj-exp"><option value="">—</option></select></label>
+        </div>
+        <div class="champ"><span>Options</span><div class="opts" id="aj-options"></div></div>
+        <label class="champ"><span>Réduction manuelle (F)</span><input name="remise" type="number" min="0" step="500" value="0"></label>
+        <dl class="recap" id="aj-total"></dl>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px">
+          <label class="champ"><span>Paiement reçu</span><select name="paiement"><option value="rien">Rien pour l'instant</option><option value="acompte">L'acompte</option><option value="tout">Tout</option></select></label>
+          <label class="champ"><span>Moyen</span><select name="moyen"><option value="wave">Wave</option><option value="especes">Espèces</option></select></label>
+        </div>
+        <label class="champ"><span>Note</span><input name="notes" placeholder="Anniversaire, demande spéciale…"></label>
+        <button class="btn btn-principal btn-large">Ajouter</button>
+        <p class="erreur" id="erreur-ajout"></p>
+      </form>
+    </div>
+  </section>
+
+  <section data-vue="demandes" class="cache">
+    <div class="filtres"><select id="dm-type"><option value="">Toutes les demandes</option><option value="attente">Liste d'attente</option><option value="devis">Devis entreprises</option><option value="cadeau">Cartes cadeaux</option></select>
+      <select id="dm-statut"><option value="nouvelle">À traiter</option><option value="">Toutes</option></select></div>
+    <div class="liste" id="dm-liste"></div>
+  </section>
+
+  <section data-vue="clients" class="cache">
+    <div class="filtres"><input id="cl-cherche" placeholder="Nom ou téléphone"><select id="cl-tri"><option value="visites">Plus fidèles</option><option value="depense">Plus gros clients</option><option value="recent">Venus récemment</option><option value="bloques">Bloqués</option></select></div>
+    <p class="note" style="margin-top:-4px">Visites et dépenses calculées sur les 2 derniers mois.</p>
+    <div class="liste" id="cl-liste"></div>
+  </section>
+
+  <section data-vue="codes" class="cache">
+    <div class="grille2">
+      <div class="bloc"><h3>Codes promo</h3><div class="liste" id="co-liste"></div></div>
+      <div class="bloc"><h3>Créer un code</h3>
+        <form id="form-code">
+          <label class="champ"><span>Code (ex. AMA15 pour une influenceuse)</span><input name="code" required pattern="[A-Za-z0-9_\-]{3,20}" style="text-transform:uppercase"></label>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+            <label class="champ"><span>Réduction en %</span><input name="pourcent" type="number" min="0" max="100" value="10"></label>
+            <label class="champ"><span>ou en F</span><input name="montant" type="number" min="0" step="500" value="0"></label>
+            <label class="champ"><span>Utilisations max</span><input name="max" type="number" min="0" placeholder="illimité"></label>
+            <label class="champ"><span>Expire le</span><input name="expire" type="date"></label>
+          </div>
+          <label class="case"><input type="checkbox" name="creuses"> <span>Valable seulement en heures creuses</span></label>
+          <label class="champ"><span>Note</span><input name="note" placeholder="Pour qui, pour quelle campagne"></label>
+          <button class="btn btn-principal btn-large">Créer le code</button>
+          <p class="erreur" id="erreur-code"></p>
+        </form>
+      </div>
+    </div>
+    <div class="bloc" style="margin-top:16px"><h3>Cartes cadeaux</h3><div class="liste" id="ca-liste"></div></div>
+  </section>
+
+  <section data-vue="avis" class="cache">
+    <div class="chiffres" id="av-resume"></div>
+    <p class="note">Cochez « Publier » pour afficher un avis sur le site (prénom seulement).</p>
+    <div class="liste" id="av-liste"></div>
+  </section>
+
+  <section data-vue="chiffres" class="cache">
+    <div class="filtres"><select id="c-periode"><option value="7">7 derniers jours</option><option value="30" selected>30 derniers jours</option><option value="mois">Ce mois-ci</option><option value="moisp">Mois dernier</option></select></div>
+    <div class="chiffres" id="chiffres"></div>
+    <div class="grille2" style="margin-top:16px">
+      <div class="bloc"><h3>Caisse de la période</h3><div id="c-caisse"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn btn-ligne btn-petit" id="c-csv">Télécharger les paiements (CSV)</button><button class="btn btn-ligne btn-petit" id="c-copier">Copier pour Excel</button></div></div>
+      <div class="bloc"><h3>Quand les clients viennent</h3><div id="c-heatmap"></div></div>
+      <div class="bloc"><h3>Expériences choisies</h3><div id="c-exp"></div></div>
+      <div class="bloc"><h3>Comment ils nous ont connus</h3><div id="c-sources"></div></div>
+      <div class="bloc"><h3>Codes promo</h3><div id="c-codes"></div></div>
+      <div class="bloc"><h3>Chiffre d'affaires par jour</h3><div id="c-jours"></div></div>
+    </div>
+  </section>
+</div>
+<script type="module" src="js/gerer.js"></script>
+</body>
+</html>

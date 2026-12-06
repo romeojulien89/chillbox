@@ -1,0 +1,165 @@
+/* ============================================================
+   ANIMATIONS : le triangle « play » vit, les photos défilent,
+   les sections apparaissent au défilement.
+   Tout est coupé si le téléphone demande moins d'animations.
+   ============================================================ */
+html { overflow-x: clip; }
+.bande, .pied-site, .accueil { overflow-x: clip; }
+:root { --ease: cubic-bezier(.22, 1, .36, 1); --rebond: cubic-bezier(.34, 1.56, .64, 1); }
+
+/* ---------- accueil : triangle play ---------- */
+.scene-play { position: relative; }
+.tri-photo { overflow: visible; }
+.tri-photo .play-corps { transform-box: fill-box; transform-origin: 40% 50%; animation: play-entree 1.3s var(--rebond) both, play-respire 6s ease-in-out 1.4s infinite; }
+@keyframes play-entree { from { transform: scale(.4) rotate(-14deg); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes play-respire { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(6px, -8px) scale(1.015); } }
+.tri-photo .onde { fill: none; stroke: #A23BFF; stroke-width: 2.5; transform-box: fill-box; transform-origin: 40% 50%; opacity: 0; animation: onde 4.5s var(--ease) 1.2s infinite; }
+.tri-photo .o2 { animation-delay: 2.7s; } .tri-photo .o3 { animation-delay: 4.2s; }
+@keyframes onde { 0% { transform: scale(.98); opacity: .55; } 100% { transform: scale(1.22); opacity: 0; } }
+.tri-photo .liseré { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 90 910; opacity: .85;
+  filter: drop-shadow(0 0 6px #B79CFF); animation: lisere 5s linear infinite; }
+@keyframes lisere { to { stroke-dashoffset: -1000; } }
+.tri-photo .diapo { opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; transition: opacity 1.2s ease; }
+.tri-photo .diapo.actif { opacity: 1; animation: ken-burns 7s ease-out both; }
+.tri-photo .d1 { opacity: 1; }
+.tri-photo.anime .d1:not(.actif) { opacity: 0; }
+@keyframes ken-burns { from { transform: scale(1.12) translate(-1.5%, 1%); } to { transform: scale(1) translate(0, 0); } }
+.tri-photo .reflet { animation: reflet 7s ease-in-out 2s infinite; mix-blend-mode: screen; }
+@keyframes reflet { 0%, 70% { transform: translateX(0) skewX(-18deg); opacity: 0; } 75% { opacity: .35; } 100% { transform: translateX(900px) skewX(-18deg); opacity: 0; } }
+.diapo-legende { position: absolute; left: 11%; bottom: 17%; width: 240px; height: 34px; z-index: 2; overflow: hidden; pointer-events: none; }
+.diapo-legende span { position: absolute; left: 0; top: 0; white-space: nowrap; padding: 6px 14px; border-radius: 999px; background: rgba(11,10,18,.78); color: #fff;
+  font-family: 'Unbounded'; font-weight: 600; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; border: 1.5px solid #7C56DA;
+  transform: translateY(120%); opacity: 0; transition: transform .6s var(--ease), opacity .6s; }
+.diapo-legende span.on { transform: none; opacity: 1; }
+
+/* ---------- accueil : textes ---------- */
+.accueil .grand-logo { animation: tombe .9s var(--rebond) .15s both, flotte 5s ease-in-out 1.2s infinite; }
+@keyframes tombe { from { opacity: 0; transform: translateY(-30px) scale(.9); } to { opacity: 1; transform: none; } }
+@keyframes flotte { 0%, 100% { transform: translateY(0); filter: drop-shadow(0 10px 30px rgba(91,50,181,.25)); } 50% { transform: translateY(-8px); filter: drop-shadow(0 18px 36px rgba(162,59,255,.45)); } }
+.accueil .slogan span { display: inline-block; animation: monte .7s var(--ease) both; }
+.accueil .slogan span:nth-child(1) { animation-delay: .35s; } .accueil .slogan span:nth-child(2) { animation-delay: .5s; } .accueil .slogan span:nth-child(3) { animation-delay: .65s; }
+.accueil .slogan span.brille { color: var(--neon); text-shadow: 0 0 14px rgba(162,59,255,.5); transition: color .4s, text-shadow .4s; }
+.accueil h1 .mot { display: block; animation: monte .9s var(--ease) both; }
+.accueil h1 .mot:nth-child(1) { animation-delay: .45s; } .accueil h1 .mot:nth-child(2) { animation-delay: .6s; } .accueil h1 .mot:nth-child(3) { animation-delay: .75s; }
+.accueil h1 .v { background: linear-gradient(90deg, #5E33C9 0%, #A23BFF 30%, #2F5BFF 50%, #A23BFF 70%, #5E33C9 100%); background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; animation: monte .9s var(--ease) .6s both, degrade 6s linear 1.5s infinite; }
+@keyframes degrade { to { background-position: -250% 0; } }
+@keyframes monte { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: none; } }
+.accueil .trait { animation: trace .8s var(--ease) .9s both; transform-origin: right; }
+@keyframes trace { from { transform: scaleX(0); } to { transform: none; } }
+.accueil p.desc { animation: monte .9s var(--ease) 1s both; }
+.accueil .ctas { animation: monte .9s var(--ease) 1.15s both; }
+.btn-cta { position: relative; animation: neon 2.6s ease-in-out 2s infinite; transition: transform .25s var(--rebond); }
+.btn-cta:hover { transform: translateY(-3px) scale(1.03); }
+.btn-cta::after { transition: transform .3s var(--rebond); }
+.btn-cta:hover::after { transform: translateX(5px); }
+@keyframes neon { 0%, 100% { box-shadow: 0 0 0 4px rgba(162,59,255,.18), 0 14px 30px -10px rgba(11,10,18,.6); } 50% { box-shadow: 0 0 0 9px rgba(162,59,255,.08), 0 0 34px 2px rgba(162,59,255,.45), 0 14px 30px -10px rgba(11,10,18,.6); } }
+.vague { animation: vague-entree 1.4s var(--ease) .3s both; transform-origin: bottom right; }
+.vague path:first-child { animation: houle 7s ease-in-out infinite; transform-box: fill-box; transform-origin: bottom right; }
+@keyframes vague-entree { from { transform: translate(30%, 30%); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes houle { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.04, 1.1); } }
+
+/* petits triangles qui flottent */
+.particules { position: absolute; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.particules i { position: absolute; bottom: -40px; width: var(--t, 14px); height: calc(var(--t, 14px) * 1.15); opacity: 0;
+  background: linear-gradient(150deg, #8A63E6, #A23BFF); clip-path: polygon(0 0, 100% 50%, 0 100%);
+  animation: particule var(--d, 14s) linear var(--r, 0s) infinite; }
+@keyframes particule { 0% { transform: translateY(0) rotate(0); opacity: 0; } 10% { opacity: var(--o, .35); } 90% { opacity: var(--o, .35); } 100% { transform: translateY(-110vh) rotate(260deg); opacity: 0; } }
+
+/* menu : se resserre quand on défile */
+.coin { transition: padding .35s var(--ease), box-shadow .35s; animation: coin-entree .8s var(--ease) .2s both; }
+.coin.compact { padding: 8px 10px 10px 16px; box-shadow: 0 10px 30px -10px rgba(91,50,181,.6); }
+@keyframes coin-entree { from { transform: translateY(-100%); } to { transform: none; } }
+.coin .lien { position: relative; }
+.coin .lien::after { content: ''; position: absolute; left: 10px; right: 10px; bottom: 3px; height: 2px; background: var(--lumiere); transform: scaleX(0); transition: transform .3s var(--ease); }
+.coin .lien:hover::after { transform: scaleX(1); }
+
+/* ---------- apparitions au défilement ---------- */
+.js-anim [data-a] { opacity: 0; transition: opacity .9s var(--ease), transform .9s var(--ease); transition-delay: var(--delai, 0s); }
+.js-anim [data-a="monte"] { transform: translateY(46px); }
+.js-anim [data-a="gauche"] { transform: translateX(-60px); }
+.js-anim [data-a="droite"] { transform: translateX(60px); }
+.js-anim [data-a="zoom"] { transform: scale(.85); }
+.js-anim [data-a="tourne"] { transform: perspective(800px) rotateY(-25deg) translateX(40px); }
+.js-anim [data-a].vu { opacity: 1; transform: none; }
+.js-anim .trait[data-a] { transform: scaleX(0); transform-origin: left; }
+.js-anim .trait[data-a].vu { transform: none; }
+
+/* la box flotte, son halo pulse */
+.box-visuel img { animation: flotte-box 6s ease-in-out infinite; }
+@keyframes flotte-box { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-14px) rotate(-.6deg); } }
+.box-visuel::before { animation: halo 4s ease-in-out infinite; }
+@keyframes halo { 0%, 100% { opacity: .7; transform: scale(.95); } 50% { opacity: 1; transform: scale(1.06); } }
+
+/* cartes expériences : relief au survol */
+.exp { transition: transform .5s var(--ease), box-shadow .5s; transform-style: preserve-3d; will-change: transform; }
+.exp:hover { box-shadow: 0 30px 60px -24px rgba(91,50,181,.5); }
+.exp .photo img { transition: filter .6s ease; }
+.exp:hover .photo img { filter: saturate(1.25) brightness(1.06); }
+.exp .port { transition: transform .5s var(--rebond); }
+.exp:hover .port { transform: translateY(-6px) rotate(-6deg) scale(1.08); }
+.exp .port svg { animation: battement 2.4s ease-in-out infinite; }
+@keyframes battement { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+
+/* galerie : la photo du centre ressort */
+.galerie figure { transition: transform .6s var(--ease), opacity .6s; transform: scale(.92); opacity: .6; }
+.galerie figure.centre { transform: none; opacity: 1; }
+.galerie img { transition: transform 1.5s var(--ease); }
+.galerie figure.centre img { transform: scale(1.03); }
+
+/* tarifs */
+.offre { transition: transform .5s var(--ease), box-shadow .5s; }
+.offre:hover { transform: translateY(-8px); box-shadow: 0 30px 60px -28px rgba(91,50,181,.55); }
+.offre.vedette::before { content: ''; position: absolute; inset: -2px; border-radius: inherit; pointer-events: none;
+  background: conic-gradient(from var(--angle, 0deg), transparent 0 70%, rgba(162,59,255,.55) 80%, transparent 90%); animation: tour 5s linear infinite; opacity: .4; }
+@property --angle { syntax: '<angle>'; inherits: false; initial-value: 0deg; }
+@keyframes tour { to { --angle: 360deg; } }
+.offre > *:not(.etiquette) { position: relative; }
+.etiquette { animation: etiquette 2.4s ease-in-out infinite; }
+@keyframes etiquette { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-4deg) scale(1.06); } }
+.bon { transition: transform .4s var(--rebond), border-color .4s; }
+.bon:hover { transform: translateY(-6px) rotate(-1deg); border-color: var(--violet); }
+.etape-site::before { transition: transform .5s var(--rebond); }
+.etape-site:hover::before { transform: translateX(8px) scale(1.1); }
+
+/* ---------- réservation ---------- */
+.etape { transition: opacity .5s ease, transform .5s var(--ease), border-color .5s; }
+.etape.inactive { transform: scale(.985); }
+.etape.allume { animation: allume 1s ease; }
+@keyframes allume { 0% { border-color: var(--trait); } 30% { border-color: var(--lumiere); box-shadow: 0 0 0 4px rgba(124,86,218,.25); } 100% { border-color: var(--trait); box-shadow: none; } }
+.formule, .jour, .heure, .chip, .opt { transition: transform .25s var(--rebond), border-color .25s, background .25s, box-shadow .25s; }
+.formule:hover, .jour:hover, .heure:not(:disabled):hover, .chip:hover { transform: translateY(-3px); }
+.formule.choisie, .jour.choisie, .heure.choisie { animation: choix .45s var(--rebond); }
+@keyframes choix { 0% { transform: scale(.94); } 60% { transform: scale(1.05); } 100% { transform: none; } }
+.heures .heure { animation: monte .5s var(--ease) both; animation-delay: calc(var(--i, 0) * 25ms); }
+.jours .jour { animation: monte .5s var(--ease) both; animation-delay: calc(var(--i, 0) * 20ms); }
+.case-h.libre { transition: transform .2s, background .2s; }
+button.case-h.libre:hover { transform: scale(1.15); z-index: 1; position: relative; }
+.dispo-grille.change { animation: glisse .5s var(--ease); }
+@keyframes glisse { from { opacity: 0; transform: translateX(var(--sens, 30px)); } to { opacity: 1; transform: none; } }
+.totaux .total span:last-child, .totaux .acompte span:last-child { display: inline-block; }
+.totaux.flash .total span:last-child, .totaux.flash .acompte span:last-child { animation: flash .6s var(--rebond); }
+@keyframes flash { 0% { transform: scale(1); } 40% { transform: scale(1.18); color: var(--lumiere); } 100% { transform: scale(1); } }
+.confirmation .ref { animation: tampon .8s var(--rebond) both; }
+@keyframes tampon { from { transform: scale(2.2) rotate(-8deg); opacity: 0; } to { transform: none; opacity: 1; } }
+.confetti { position: fixed; top: -20px; width: 12px; height: 14px; z-index: 80; pointer-events: none; clip-path: polygon(0 0, 100% 50%, 0 100%);
+  animation: confetti var(--d, 2.6s) cubic-bezier(.3, .6, .5, 1) forwards; }
+@keyframes confetti { to { transform: translate(var(--x, 0), 110vh) rotate(var(--rot, 540deg)); opacity: .9; } }
+
+/* ondulation au toucher sur les boutons */
+.btn { position: relative; overflow: hidden; }
+.btn-cta { overflow: visible; }
+.onde-clic { position: absolute; border-radius: 50%; background: rgba(255,255,255,.35); transform: scale(0); animation: onde-clic .6s ease-out forwards; pointer-events: none; }
+@keyframes onde-clic { to { transform: scale(4); opacity: 0; } }
+
+/* avis : défilent doucement */
+.avis-carte { transition: transform .4s var(--ease), box-shadow .4s; }
+.avis-carte:hover { transform: translateY(-6px) rotate(.5deg); box-shadow: 0 24px 44px -24px rgba(91,50,181,.45); }
+.avis-carte .et { display: inline-block; background: linear-gradient(90deg, #E8A800 40%, #FFE08A 50%, #E8A800 60%); background-size: 300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: degrade 4s linear infinite; }
+
+/* ---------- moins d'animations demandé par le téléphone ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .js-anim [data-a] { opacity: 1 !important; transform: none !important; }
+  .particules, .tri-photo .onde, .tri-photo .liseré { display: none; }
+}

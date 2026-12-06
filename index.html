@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chill Box · Réserver</title>
+<meta name="description" content="La Chill Box : un espace privé et climatisé pour 6 personnes. Karaoké, jeu et cinéma. Réservez votre créneau en ligne.">
+<meta name="theme-color" content="#0B0A12">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="img/logo-couleur.png">
+<link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/anim.css">
+</head>
+<body class="site">
+<div id="bandeau-demo" class="bandeau-demo cache">Mode démo : les réservations restent dans ce navigateur.</div>
+
+<nav class="coin" aria-label="Menu">
+  <a class="lien" href="#box">La box</a>
+  <a class="lien" href="#formules">Tarifs</a>
+  <a class="lien" href="#disponibilites">Disponibilités</a>
+  <a class="btn btn-principal" href="#reserver">Réserver</a>
+</nav>
+
+<!-- ============ ACCUEIL ============ -->
+<header class="accueil clair">
+  <div class="particules" aria-hidden="true"></div>
+  <div class="enveloppe grille">
+    <div class="scene-play">
+    <svg class="tri-photo" viewBox="0 0 570 660" role="img" aria-label="Des amis chantent, jouent et regardent un film dans la Chill Box">
+      <defs>
+        <linearGradient id="coque" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8A63E6"/><stop offset=".5" stop-color="#5B32B5"/><stop offset="1" stop-color="#3A1F78"/></linearGradient>
+        <linearGradient id="neon-l" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2F5BFF"/><stop offset="1" stop-color="#A23BFF"/></linearGradient>
+        <clipPath id="decoupe"><path d="M32.0 103.7 Q32.0 47.7 80.5 75.7 L472.4 302.0 Q520.9 330.0 472.4 358.0 L80.5 584.3 Q32.0 612.3 32.0 556.3 Z"/></clipPath>
+      </defs>
+      <g class="ondes" aria-hidden="true">
+        <path class="onde o1" d="M16.0 90.0 Q16.0 20.0 76.6 55.0 L492.3 295.0 Q552.9 330.0 492.3 365.0 L76.6 605.0 Q16.0 640.0 16.0 570.0 Z"/><path class="onde o2" d="M16.0 90.0 Q16.0 20.0 76.6 55.0 L492.3 295.0 Q552.9 330.0 492.3 365.0 L76.6 605.0 Q16.0 640.0 16.0 570.0 Z"/><path class="onde o3" d="M16.0 90.0 Q16.0 20.0 76.6 55.0 L492.3 295.0 Q552.9 330.0 492.3 365.0 L76.6 605.0 Q16.0 640.0 16.0 570.0 Z"/>
+      </g>
+      <g class="play-corps">
+        <path class="coque" d="M16.0 90.0 Q16.0 20.0 76.6 55.0 L492.3 295.0 Q552.9 330.0 492.3 365.0 L76.6 605.0 Q16.0 640.0 16.0 570.0 Z" fill="url(#coque)"/>
+        <g clip-path="url(#decoupe)">
+          <rect width="570" height="660" fill="#0B0A12"/>
+          <image class="diapo d1" href="img/hero.jpg" x="-90" y="-60" width="1290" height="720" preserveAspectRatio="xMinYMid slice"/>
+          <image class="diapo d2" href="img/karaoke.jpg" x="-260" y="0" width="1180" height="660" preserveAspectRatio="xMidYMid slice"/>
+          <image class="diapo d3" href="img/jeu.jpg" x="-300" y="0" width="1180" height="660" preserveAspectRatio="xMidYMid slice"/>
+          <image class="diapo d4" href="img/cinema.jpg" x="-250" y="0" width="1180" height="660" preserveAspectRatio="xMidYMid slice"/>
+          <rect class="reflet" x="-200" y="0" width="160" height="660" fill="url(#neon-l)" opacity=".0"/>
+        </g>
+        <path class="liseré" d="M32.0 103.7 Q32.0 47.7 80.5 75.7 L472.4 302.0 Q520.9 330.0 472.4 358.0 L80.5 584.3 Q32.0 612.3 32.0 556.3 Z" pathLength="1000"/>
+      </g>
+    </svg>
+    <div class="diapo-legende" aria-hidden="true"><span class="on">Entre amis</span><span>Karaoké</span><span>Jeu</span><span>Cinéma</span></div>
+    </div>
+    <div class="texte">
+      <img class="grand-logo" src="img/logo-couleur.png" alt="Screen Light by Rocket">
+      <div class="slogan"><span>Karaoké</span> · <span>Jeu</span> · <span>Cinéma</span></div>
+      <h1><span class="mot">Your</span><span class="v mot">Chill</span><span class="mot">Box</span></h1>
+      <div class="trait"></div>
+      <p class="desc">Une box privée et climatisée, rien que pour vous et vos amis. Chantez, jouez ou regardez un film, jusqu'à 6 personnes.</p>
+      <div class="ctas">
+        <span class="prix-depart">dès <b>30 000 F</b> les 2 h</span>
+        <a class="btn btn-cta" href="#reserver">Réserver ma box</a>
+      </div>
+    </div>
+  </div>
+  <svg class="vague" viewBox="0 0 520 220" aria-hidden="true"><defs><linearGradient id="vg" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#5B32B5"/><stop offset="1" stop-color="#A23BFF"/></linearGradient></defs>
+    <path d="M520 0 C 430 90 330 70 250 120 C 170 170 120 200 0 220 L520 220 Z" fill="url(#vg)"/>
+    <path d="M520 70 C 450 130 380 120 320 160 C 270 192 230 210 170 220 L520 220 Z" fill="#0B0A12" opacity=".9"/></svg>
+</header>
+
+<!-- ============ LA BOX ============ -->
+<section class="bande nuit" id="box">
+  <div class="enveloppe box-grille">
+    <div class="box-visuel"><img src="img/box.png" alt="La Chill Box Screen Light vue de l'extérieur : coque violette, porte et vitre"></div>
+    <div>
+      <span class="plaque"><b>01</b> La box</span>
+      <h2 class="titre-section">Votre salon privé, <em>clé en main</em></h2>
+      <div class="trait"></div>
+      <p class="intro">Fermez la porte, réglez la lumière et la clim : la box est à vous pour 2 ou 3 heures. Tout est déjà installé, il ne reste qu'à choisir l'ambiance.</p>
+      <div class="cotes">
+        <div class="cote"><b>6</b><span>personnes max</span></div>
+        <div class="cote"><b>2,90 × 2,60 m</b><span>au sol</span></div>
+        <div class="cote"><b>100 %</b><span>privée et climatisée</span></div>
+      </div>
+      <ul class="equip">
+        <li><b>Grand écran HD</b> de 55 pouces</li>
+        <li><b>Écran tactile</b> pour choisir vos chansons</li>
+        <li><b>4 micros</b> sans fil</li>
+        <li><b>Sono</b> puissante</li>
+        <li><b>Canapé</b> confortable et table</li>
+        <li><b>Lumières</b> d'ambiance au choix</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXPERIENCES ============ -->
+<section class="bande clair" id="experiences">
+  <div class="enveloppe">
+    <span class="plaque"><b>02</b> Trois expériences</span>
+    <h2 class="titre-section">Une seule box, <em>trois façons</em> de passer la soirée</h2>
+    <div class="experiences">
+      <article class="exp">
+        <div class="photo"><img src="img/karaoke.jpg" alt="Deux amies chantent au micro devant l'écran, les autres applaudissent" style="object-position:65% 50%"><span class="port"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><path d="M12 18v4"/><path d="M8 22h8"/></svg></span></div>
+        <div class="corps"><h3>Karaoké</h3><p>Des milliers de chansons, les paroles sur grand écran et 4 micros pour chanter à plusieurs.</p></div>
+      </article>
+      <article class="exp">
+        <div class="photo"><img src="img/jeu.jpg" alt="Des amis jouent à un match de foot, manette en main, devant le grand écran" style="object-position:60% 50%"><span class="port"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12a4 4 0 0 1 4 4v2a3 3 0 0 1-5.2 2L15 14H9l-1.8 2A3 3 0 0 1 2 14v-2a4 4 0 0 1 4-4z"/><path d="M7 11v3M5.5 12.5h3"/><circle cx="16" cy="11.5" r=".8" fill="currentColor"/><circle cx="18" cy="13.5" r=".8" fill="currentColor"/></svg></span></div>
+        <div class="corps"><h3>Jeu</h3><p>Vos parties entre amis sur grand écran, avec le son de la sono et le canapé pour tout le monde.</p></div>
+      </article>
+      <article class="exp">
+        <div class="photo"><img src="img/cinema.jpg" alt="Un couple regarde un film dans la box"><span class="port"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M7 4v16M17 4v16M2 9h5M2 15h5M17 9h5M17 15h5"/></svg></span></div>
+        <div class="corps"><h3>Cinéma</h3><p>Votre film ou votre série en grand, lumière tamisée, au frais : un mini-cinéma rien que pour vous.</p></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GALERIE ============ -->
+<section class="bande nuit" id="galerie" style="padding-bottom:clamp(40px,6vw,80px)">
+  <div class="enveloppe entete-galerie">
+    <div><span class="plaque"><b>03</b> À l'intérieur</span>
+    <h2 class="titre-section">Voyez ce qui <em>vous attend</em></h2></div>
+    <div class="fleches"><button type="button" id="g-avant" aria-label="Photo précédente">‹</button><button type="button" id="g-apres" aria-label="Photo suivante">›</button></div>
+  </div>
+  <div class="galerie" id="galerie-defile">
+    <figure><img src="img/canape.jpg" alt="Le canapé d'angle et la table de la box"><figcaption>Le canapé d'angle pour 6</figcaption></figure>
+    <figure><img src="img/karaoke.jpg" alt="Soirée karaoké entre amies"><figcaption>Soirée karaoké entre amis</figcaption></figure>
+    <figure><img src="img/table.jpg" alt="La table avec micros et écran tactile"><figcaption>Micros et écran tactile à portée de main</figcaption></figure>
+    <figure><img src="img/cinema.jpg" alt="Séance cinéma à deux"><figcaption>Séance cinéma à deux</figcaption></figure>
+    <figure><img src="img/jeu.jpg" alt="Match de foot entre amis sur le grand écran"><figcaption>Match entre amis sur grand écran</figcaption></figure><figure><img src="img/mur.jpg" alt="Grand écran, sono et lumières"><figcaption>Grand écran, sono et lumières</figcaption></figure>
+    <figure><img src="img/salon.jpg" alt="Vue de la box avec lumières d'ambiance"><figcaption>Lumières d'ambiance au choix</figcaption></figure>
+    <figure><img src="img/box-studio.jpg" alt="La Chill Box vue de l'extérieur" style="background:#fff;object-fit:contain"><figcaption>La box vue de l'extérieur</figcaption></figure>
+  </div>
+</section>
+
+<!-- ============ FORMULES ============ -->
+<section class="bande clair" id="formules">
+  <div class="enveloppe">
+    <span class="plaque"><b>04</b> Tarifs</span>
+    <h2 class="titre-section">Deux formules, <em>tout compris</em></h2>
+    <p class="intro" style="margin-top:14px">Le prix est pour la box entière, pas par personne. Venez à 2 ou à 6, c'est le même tarif.</p>
+    <div class="offres">
+      <div class="offre">
+        <div class="duree">2 h</div><div class="montant">30 000 F</div><div class="pour">la box, jusqu'à 6 personnes</div>
+        <ul><li>Karaoké, jeu et cinéma</li><li>Climatisation et lumières au choix</li><li>4 micros, sono, grand écran</li></ul>
+        <a class="btn btn-ligne btn-large" style="color:var(--encre);border-color:var(--ligneL)" href="#reserver" data-formule="2h">Réserver 2 h</a>
+      </div>
+      <div class="offre vedette">
+        <span class="etiquette">Le plus choisi</span>
+        <div class="duree">3 h</div><div class="montant">40 000 F</div><div class="pour">la box, jusqu'à 6 personnes</div>
+        <ul><li>Une heure de plus pour 10 000 F</li><li>Idéal pour les anniversaires</li><li>Tout l'équipement inclus</li></ul>
+        <a class="btn btn-principal btn-large" href="#reserver" data-formule="3h">Réserver 3 h</a>
+      </div>
+    </div>
+    <div class="bons-plans" id="bons-plans"></div>
+    <div class="extras">
+      <h3>À ajouter à votre réservation</h3>
+      <div class="extras-liste" id="extras-liste"></div>
+    </div>
+    <div class="etapes">
+      <div class="etape-site"><h3>Choisissez votre créneau</h3><p>Formule, jour et heure : les créneaux libres s'affichent en direct.</p></div>
+      <div class="etape-site"><h3>Bloquez avec Wave</h3><p id="etape-acompte">Un acompte suffit pour garder votre créneau, le reste se paie sur place.</p></div>
+      <div class="etape-site"><h3>Profitez</h3><p>Vous recevez la confirmation sur WhatsApp. Arrivez 5 minutes avant, la box vous attend.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESERVATION ============ -->
+<section class="bande nuit reservation" id="reserver">
+  <div class="entete-resa">
+    <span class="plaque"><b>05</b> Réservation</span>
+    <h2 class="titre-section">Réservez <em>votre box</em></h2>
+    <div class="trait"></div>
+  </div>
+  <section class="contenu dispo-zone" id="disponibilites">
+    <div class="etape dispo">
+      <div class="dispo-tete">
+        <h2 style="margin:0">Disponibilités</h2>
+        <div class="dispo-nav"><button type="button" id="d-avant" aria-label="Semaine précédente">‹</button><span id="d-titre"></span><button type="button" id="d-apres" aria-label="Semaine suivante">›</button></div>
+      </div>
+      <div class="legende"><span><i class="l-libre"></i>Libre</span><span><i class="l-pris"></i>Réservé</span><span><i class="l-ferme"></i>Passé</span></div>
+      <div class="dispo-grille" id="dispo-grille"><div class="vide">Chargement…</div></div>
+      <p class="note" style="margin:12px 0 0">Touchez une heure libre pour réserver directement à ce moment-là.</p>
+    </div>
+  </section>
+  <main class="contenu" id="parcours">
+    <section class="etape" id="e-formule">
+      <h2><span class="num">1</span>Choisissez votre formule</h2>
+      <div class="formules" id="formules-choix"></div>
+      <div class="choix-box cache" id="boxes-zone"><span class="note">Quelle box ?</span><div class="chips" id="boxes-choix"></div></div>
+    </section>
+    <section class="etape inactive" id="e-jour">
+      <h2><span class="num">2</span>Choisissez le jour</h2>
+      <div class="jours" id="jours"></div>
+    </section>
+    <section class="etape inactive" id="e-heure">
+      <h2><span class="num">3</span>Choisissez l'heure</h2>
+      <div class="heures" id="heures"></div>
+    </section>
+    <section class="etape inactive" id="e-infos">
+      <h2><span class="num">4</span>Vos coordonnées</h2>
+      <form id="form" autocomplete="on">
+        <label class="champ"><span>Nom et prénom</span><input name="name" required minlength="2" autocomplete="name"></label>
+        <label class="champ"><span>Numéro WhatsApp</span><input name="phone" id="tel" required inputmode="tel" placeholder="07 00 00 00 00" autocomplete="tel"></label>
+        <p class="note-client cache" id="note-client"></p>
+        <label class="champ"><span>Nombre de personnes</span><select name="guests" id="personnes"></select></label>
+        <div class="champ"><span>Ce qui vous tente le plus</span><div class="chips" id="exp-choix"></div></div>
+        <div class="champ"><span>Envie d'un petit plus ? (facultatif)</span><div class="opts" id="options"></div></div>
+        <div class="champ"><span>Code promo, carte cadeau ou code parrain</span>
+          <div class="code-ligne"><input name="code" id="code" autocomplete="off" placeholder="Ex. BIENVENUE" style="text-transform:uppercase"><button type="button" class="btn btn-ligne" id="appliquer">Appliquer</button></div>
+          <p class="code-msg" id="code-msg"></p></div>
+        <label class="champ"><span>Comment nous avez-vous connus ?</span><select name="source" id="source"><option value="">Choisir…</option></select></label>
+        <dl class="recap" id="recap"></dl>
+        <div class="totaux" id="totaux"></div>
+        <label class="case" style="margin-top:16px"><input type="checkbox" required> <span id="regles">J'accepte les règles : acompte pour confirmer, report ou remboursement possible jusqu'à 24 h avant, fin de session à l'heure prévue, matériel à respecter.</span></label>
+        <button class="btn btn-principal btn-large" id="valider" type="submit">Réserver et payer</button>
+        <p class="erreur" id="erreur"></p>
+      </form>
+    </section>
+  </main>
+  <main class="contenu cache" id="fin">
+    <section class="etape confirmation">
+      <div class="note">Votre numéro de réservation</div>
+      <div class="ref" id="f-ref"></div>
+      <div id="f-quand" style="font-weight:600"></div>
+      <div class="note" id="f-quoi" style="margin-top:6px"></div>
+      <div id="f-bloc-paiement">
+        <div class="montant-grand" id="f-montant"></div>
+        <div class="note" id="f-reste"></div>
+        <div class="compte" id="f-compte"></div>
+        <ol class="pas">
+          <li>Payez avec Wave. Dans le motif, écrivez votre numéro <b id="f-ref2"></b>.</li>
+          <li>Prévenez-nous sur WhatsApp : nous confirmons dès réception du paiement.</li>
+          <li>Vous recevez la confirmation et l'adresse sur WhatsApp.</li>
+        </ol>
+      </div>
+      <div class="deja-paye cache" id="f-deja">Tout est réglé avec votre crédit ou votre carte cadeau. Votre créneau est confirmé.</div>
+      <div class="pile">
+        <a class="btn btn-wave btn-large" id="f-wave" target="_blank" rel="noopener">Payer avec Wave</a>
+        <p class="note cache" id="f-wave-num"></p>
+        <a class="btn btn-wa btn-large" id="f-wa" target="_blank" rel="noopener">J'ai payé, prévenir la Chill Box</a>
+        <a class="btn btn-ligne btn-large" id="f-agenda" target="_blank" rel="noopener">Ajouter à mon agenda</a>
+      </div>
+      <p class="note" id="f-liberation" style="margin-top:16px">Sans paiement dans les <span id="f-blocage"></span> minutes, le créneau est libéré.</p>
+      <div class="parrain-carte">
+        <div class="note">Votre code parrain</div>
+        <div class="code-parrain" id="f-parrain"></div>
+        <p id="f-parrain-txt"></p>
+        <a class="btn btn-ligne btn-large" id="f-parrain-wa" target="_blank" rel="noopener">Partager mon code sur WhatsApp</a>
+      </div>
+      <button type="button" class="btn btn-ligne btn-large" id="f-nouvelle" style="margin-top:12px">Faire une autre réservation</button>
+    </section>
+  </main>
+</section>
+
+<!-- ============ CARTES CADEAUX ============ -->
+<section class="bande clair" id="cadeaux">
+  <div class="enveloppe grille-2col">
+    <div>
+      <span class="plaque"><b>06</b> Carte cadeau</span>
+      <h2 class="titre-section">Offrez une soirée <em>dans la box</em></h2>
+      <div class="trait"></div>
+      <p class="intro">Pour un anniversaire, une fête ou juste pour faire plaisir. La personne reçoit un code à utiliser quand elle veut, sur le site ou sur WhatsApp. Valable 6 mois.</p>
+      <ul class="puces-tri"><li>Montant au choix</li><li>Payé par Wave, code envoyé sur WhatsApp</li><li>Utilisable en plusieurs fois</li></ul>
+    </div>
+    <form class="carte-form" id="form-cadeau">
+      <div class="champ"><span>Montant</span><div class="chips" id="montants-cadeau"></div></div>
+      <label class="champ"><span>Votre nom</span><input name="name" required minlength="2"></label>
+      <label class="champ"><span>Votre numéro WhatsApp</span><input name="phone" required inputmode="tel" placeholder="07 00 00 00 00"></label>
+      <label class="champ"><span>Pour qui ? (facultatif)</span><input name="beneficiaire" placeholder="Prénom de la personne"></label>
+      <button class="btn btn-principal btn-large" type="submit">Commander la carte</button>
+      <p class="erreur" id="cadeau-erreur"></p>
+      <div class="resultat cache" id="cadeau-ok"></div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ ENTREPRISES ============ -->
+<section class="bande nuit" id="entreprises">
+  <div class="enveloppe grille-2col">
+    <div>
+      <span class="plaque"><b>07</b> Groupes et entreprises</span>
+      <h2 class="titre-section">Afterwork, team building, <em>privatisation</em></h2>
+      <div class="trait"></div>
+      <p class="intro">Plusieurs sessions d'affilée, une soirée d'équipe, un anniversaire avec décoration ou une demi-journée rien que pour vous : dites-nous ce que vous voulez, on vous envoie un devis sur WhatsApp.</p>
+    </div>
+    <form class="carte-form sombre" id="form-devis">
+      <label class="champ"><span>Nom ou société</span><input name="name" required minlength="2"></label>
+      <label class="champ"><span>Numéro WhatsApp</span><input name="phone" required inputmode="tel" placeholder="07 00 00 00 00"></label>
+      <label class="champ"><span>Date souhaitée</span><input name="date" type="date"></label>
+      <label class="champ"><span>Votre projet</span><textarea name="details" rows="3" required placeholder="Ex. afterwork pour 12 personnes, vendredi soir, 2 sessions"></textarea></label>
+      <button class="btn btn-principal btn-large" type="submit">Demander un devis</button>
+      <p class="erreur" id="devis-erreur"></p>
+      <div class="resultat cache" id="devis-ok"></div>
+    </form>
+  </div>
+</section>
+
+<!-- ============ AVIS ============ -->
+<section class="bande clair" id="avis">
+  <div class="enveloppe">
+    <span class="plaque"><b>08</b> Avis</span>
+    <h2 class="titre-section">Ils sont <em>passés par la box</em></h2>
+    <div class="avis-moyenne" id="avis-moyenne"></div>
+    <div class="avis-liste" id="avis-liste"><p class="intro">Les premiers avis arrivent bientôt.</p></div>
+    <p style="margin-top:18px"><a class="btn btn-ligne" style="color:var(--encre);border-color:var(--ligneL)" href="avis.html">Vous êtes venus ? Laissez un avis</a></p>
+  </div>
+</section>
+
+<footer class="pied-site nuit">
+  <div class="enveloppe grille-pied">
+    <img src="img/logo.png" alt="Screen Light by Rocket">
+    <div>
+      <p style="color:#fff;font-family:'Unbounded';font-weight:800;font-size:18px">Chill Box by Screen Light</p>
+      <p>Karaoké · Jeu · Cinéma, à Abidjan</p>
+      <p>WhatsApp : <a id="pied-wa" href="#">+225 07 77 62 22 27</a></p>
+      <p class="petit">Rocket Corporation · <a href="#cadeaux" style="color:inherit">Carte cadeau</a> · <a href="#entreprises" style="color:inherit">Entreprises</a> · <a href="avis.html" style="color:inherit">Laisser un avis</a> · <a href="admin.html" style="color:inherit">Espace gérant</a></p>
+    </div>
+  </div>
+</footer>
+<script type="module" src="js/reserver.js"></script>
+<script type="module" src="js/anim.js"></script>
+</body>
+</html>

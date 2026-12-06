@@ -1,0 +1,9 @@
+{
+  "name": "Chill Box by Screen Light",
+  "short_name": "Chill Box",
+  "start_url": "index.html",
+  "display": "standalone",
+  "background_color": "#0B0A12",
+  "theme_color": "#0B0A12",
+  "icons": [{ "src": "img/logo.png", "sizes": "600x515", "type": "image/png" }]
+}

@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chill Box · Votre avis</title>
+<meta name="theme-color" content="#0B0A12">
+<link rel="icon" href="img/logo-couleur.png">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="bandeau-demo" class="bandeau-demo cache">Mode démo : essayez avec un numéro de réservation de l'espace gérant.</div>
+<main class="contenu" style="padding-top:28px">
+  <a href="index.html"><img src="img/logo.png" alt="Screen Light by Rocket" style="width:110px"></a>
+  <section class="etape" id="zone">
+    <h2>Comment s'est passée votre session ?</h2>
+    <p class="note" style="margin-top:-6px">Votre avis nous aide à améliorer la box. Les meilleurs sont publiés sur le site, avec votre prénom seulement.</p>
+    <form id="form-avis">
+      <label class="champ"><span>Numéro de réservation</span><input name="ref" id="ref" required placeholder="CB-XXXXX" style="text-transform:uppercase"></label>
+      <label class="champ"><span>Votre numéro WhatsApp</span><input name="phone" required inputmode="tel" placeholder="07 00 00 00 00"></label>
+      <div class="champ"><span>Votre note</span><div class="etoiles" id="etoiles"></div></div>
+      <label class="champ"><span>Un mot sur votre soirée</span><textarea name="texte" rows="4" maxlength="400" placeholder="Ce que vous avez aimé, ce qu'on peut améliorer…"></textarea></label>
+      <button class="btn btn-principal btn-large" type="submit">Envoyer mon avis</button>
+      <p class="erreur" id="erreur"></p>
+    </form>
+  </section>
+</main>
+<script type="module">
+import { ouvrirMagasin } from './js/donnees.js';
+const $ = id => document.getElementById(id);
+let note = 0;
+const etoiles = () => { $('etoiles').innerHTML = [1,2,3,4,5].map(i => `<button type="button" class="${i <= note ? 'on' : ''}" data-n="${i}" aria-label="${i} sur 5">★</button>`).join(''); };
+etoiles();
+$('etoiles').onclick = e => { const b = e.target.closest('[data-n]'); if (b) { note = Number(b.dataset.n); etoiles(); } };
+const h = decodeURIComponent(location.hash.slice(1));
+if (/^CB-/i.test(h)) $('ref').value = h.toUpperCase();
+const magasin = await ouvrirMagasin();
+if (magasin.demo) $('bandeau-demo').classList.remove('cache');
+$('form-avis').onsubmit = async e => {
+  e.preventDefault(); $('erreur').textContent = '';
+  if (!note) { $('erreur').textContent = 'Choisissez une note de 1 à 5 étoiles.'; return; }
+  const d = Object.fromEntries(new FormData(e.target));
+  try {
+    await magasin.laisserAvis(d.ref, d.phone, note, d.texte.trim());
+    $('zone').innerHTML = `<h2>Merci !</h2><p>Votre avis est bien reçu. À très vite dans la Chill Box.</p><a class="btn btn-principal btn-large" href="index.html#reserver">Réserver une nouvelle session</a>`;
+  } catch (err) { $('erreur').textContent = err.message || 'Envoi impossible.'; }
+};
+</script>
+</body>
+</html>
