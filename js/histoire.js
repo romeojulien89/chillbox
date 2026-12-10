@@ -1,4 +1,4 @@
-// L'histoire au défilement : un personnage traverse Abidjan la nuit, retrouve ses amis
+// L'histoire au défilement : un personnage traverse Abidjan (de jour ou de nuit selon l'heure), retrouve ses amis
 // devant la Chill Box, la porte s'ouvre et on entre dans la cabine.
 import { personne, poser, membres, HEROS, AMIE, AMI } from './perso.js';
 const racine = document.getElementById('histoire');
@@ -27,23 +27,23 @@ function demarrer() {
   for (let i = 0; i < 140; i++) ciel += `<circle class="etoile" cx="${(hasard() * 5200 - 400).toFixed(0)}" cy="${(hasard() * 420).toFixed(0)}" r="${(hasard() * 1.6 + .4).toFixed(1)}" fill="#fff" opacity="${(hasard() * .6 + .3).toFixed(2)}" style="--d:${(2 + hasard() * 4).toFixed(1)}s"/>`;
   for (let x = -400; x < 5200;) {
     const w = 60 + hasard() * 120, h = 120 + hasard() * 330, y = 720 - h;
-    loin += `<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${w.toFixed(0)}" height="${h + 80}" fill="${hasard() > .5 ? '#140E2E' : '#18113A'}"/>`;
+    loin += `<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${w.toFixed(0)}" height="${h + 80}" class="${hasard() > .5 ? 'imm1' : 'imm2'}" fill="${hasard() > .5 ? '#140E2E' : '#18113A'}"/>`;
     for (let fy = y + 14; fy < 700; fy += 22) for (let fx = x + 10; fx < x + w - 12; fx += 18)
-      if (hasard() > .72) fenetres += `<rect x="${fx.toFixed(0)}" y="${fy.toFixed(0)}" width="8" height="10" fill="${hasard() > .3 ? '#FFD98A' : '#B79CFF'}" opacity="${(.35 + hasard() * .5).toFixed(2)}"/>`;
+      if (hasard() > .72) fenetres += `<rect class="fen" x="${fx.toFixed(0)}" y="${fy.toFixed(0)}" width="8" height="10" fill="${hasard() > .3 ? '#FFD98A' : '#B79CFF'}" opacity="${(.35 + hasard() * .5).toFixed(2)}"/>`;
     if (h > 380 && hasard() > .4) loin += `<rect x="${(x + w / 2 - 1).toFixed(0)}" y="${(y - 40).toFixed(0)}" width="2" height="40" fill="#140E2E"/><circle class="clignote" cx="${(x + w / 2).toFixed(0)}" cy="${(y - 42).toFixed(0)}" r="3" fill="#FF4D6D"/>`;
     x += w + hasard() * 18;
   }
-  const palmier = x => `<g transform="translate(${x},${SOL})"><path d="M0 0 q-10 -120 8 -250" stroke="#0E0A1E" stroke-width="12" fill="none" stroke-linecap="round"/>
-    ${[-150, -110, -60, -20, 30].map(a => `<path d="M8 -250 q${Math.cos(a * Math.PI / 180) * 60} ${Math.sin(a * Math.PI / 180) * 30 - 20} ${Math.cos(a * Math.PI / 180) * 110} ${Math.sin(a * Math.PI / 180) * 60 + 30}" stroke="#0E0A1E" stroke-width="9" fill="none" stroke-linecap="round"/>`).join('')}</g>`;
-  const lampadaire = x => `<g transform="translate(${x},${SOL})"><polygon points="-70,0 70,0 14,-262 -14,-262" fill="url(#cone)" opacity=".55"/>
-    <rect x="-3" y="-270" width="6" height="270" fill="#1B1533"/><rect x="-3" y="-272" width="34" height="6" rx="3" fill="#1B1533"/><ellipse cx="28" cy="-264" rx="12" ry="4" fill="#FFE7B0"/>
-    <ellipse cx="0" cy="2" rx="70" ry="10" fill="#FFE7B0" opacity=".12"/></g>`;
+  const palmier = x => `<g transform="translate(${x},${SOL})"><path class="tronc" d="M0 0 q-10 -120 8 -250" stroke="#0E0A1E" stroke-width="12" fill="none" stroke-linecap="round"/>
+    ${[-150, -110, -60, -20, 30].map(a => `<path d="M8 -250 q${Math.cos(a * Math.PI / 180) * 60} ${Math.sin(a * Math.PI / 180) * 30 - 20} ${Math.cos(a * Math.PI / 180) * 110} ${Math.sin(a * Math.PI / 180) * 60 + 30}" class="palme" stroke="#0E0A1E" stroke-width="9" fill="none" stroke-linecap="round"/>`).join('')}</g>`;
+  const lampadaire = x => `<g transform="translate(${x},${SOL})"><polygon class="lumiere-nuit" points="-70,0 70,0 14,-262 -14,-262" fill="url(#cone)" opacity=".55"/>
+    <rect class="poteau" x="-3" y="-270" width="6" height="270" fill="#1B1533"/><rect class="poteau" x="-3" y="-272" width="34" height="6" rx="3" fill="#1B1533"/><ellipse cx="28" cy="-264" rx="12" ry="4" fill="#FFE7B0"/>
+    <ellipse class="lumiere-nuit" cx="0" cy="2" rx="70" ry="10" fill="#FFE7B0" opacity=".12"/></g>`;
   for (let x = 150; x < 2000; x += 380) milieu += lampadaire(x);
   [40, 520, 900, 1330, 1720].forEach(x => { milieu += palmier(x); });
   // centre commercial
   let vitres = '';
-  for (let x = 1990; x < 3200; x += 70) for (let y = 230; y < 740; y += 85) vitres += `<rect x="${x}" y="${y}" width="62" height="78" fill="#241B4D" opacity="${(.5 + hasard() * .4).toFixed(2)}"/>`;
-  const mall = `<g><rect x="1960" y="150" width="1300" height="${SOL - 150}" fill="#120D27"/>${vitres}
+  for (let x = 1990; x < 3200; x += 70) for (let y = 230; y < 740; y += 85) vitres += `<rect class="vitre" x="${x}" y="${y}" width="62" height="78" fill="#241B4D" opacity="${(.5 + hasard() * .4).toFixed(2)}"/>`;
+  const mall = `<g><rect class="facade" x="1960" y="150" width="1300" height="${SOL - 150}" fill="#120D27"/>${vitres}
     <rect x="1960" y="150" width="1300" height="60" fill="#0B0820"/>
     <rect x="1960" y="210" width="1300" height="4" fill="#A23BFF" opacity=".6"/>
     <rect x="1960" y="${SOL - 6}" width="1300" height="6" fill="#2A2150"/></g>`;
@@ -51,6 +51,8 @@ function demarrer() {
   racine.querySelector('.scene').insertAdjacentHTML('afterbegin', `
   <svg class="monde" xmlns="${NS}" preserveAspectRatio="none" aria-hidden="true">
     <defs>
+      <linearGradient id="h-ciel-j" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3D7BE0"/><stop offset=".55" stop-color="#8FB8F2"/><stop offset="1" stop-color="#F3D9F0"/></linearGradient>
+      <radialGradient id="h-soleil"><stop offset="0" stop-color="#FFF7D6"/><stop offset=".35" stop-color="#FFE08A" stop-opacity=".55"/><stop offset="1" stop-color="#FFE08A" stop-opacity="0"/></radialGradient>
       <linearGradient id="h-ciel" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#05040F"/><stop offset=".6" stop-color="#140B33"/><stop offset="1" stop-color="#2E1660"/></linearGradient>
       <linearGradient id="cone" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FFE7B0" stop-opacity=".0"/><stop offset=".2" stop-color="#FFE7B0" stop-opacity=".25"/><stop offset="1" stop-color="#FFE7B0" stop-opacity=".05"/></linearGradient>
       <radialGradient id="h-halo"><stop offset="0" stop-color="#A23BFF" stop-opacity=".9"/><stop offset=".5" stop-color="#7C56DA" stop-opacity=".35"/><stop offset="1" stop-color="#7C56DA" stop-opacity="0"/></radialGradient>
@@ -61,14 +63,17 @@ function demarrer() {
     </defs>
     <g id="h-camera">
       <rect x="-2000" y="-600" width="${W + 4000}" height="${H + 1200}" fill="url(#h-ciel)"/>
-      <g id="h-ciel-l">${ciel}<circle cx="700" cy="170" r="120" fill="url(#h-lune)"/><circle cx="700" cy="170" r="42" fill="#FFF6E0"/></g>
+      <rect class="ciel-jour" x="-2000" y="-600" width="${W + 4000}" height="${H + 1200}" fill="url(#h-ciel-j)"/>
+      <g id="h-ciel-l">${ciel}<g class="lune"><circle cx="700" cy="170" r="120" fill="url(#h-lune)"/><circle cx="700" cy="170" r="42" fill="#FFF6E0"/></g>
+        <g class="soleil"><circle cx="1050" cy="150" r="230" fill="url(#h-soleil)"/><circle cx="1050" cy="150" r="58" fill="#FFF3C0"/>
+        ${[[300, 120, 1], [1500, 90, .8], [2400, 150, 1.1], [3300, 100, .9], [-200, 200, .7]].map(([x, y, k]) => `<g class="nuage" transform="translate(${x},${y}) scale(${k})"><ellipse cx="0" cy="0" rx="90" ry="26" fill="#fff" opacity=".85"/><ellipse cx="-30" cy="-18" rx="44" ry="30" fill="#fff" opacity=".85"/><ellipse cx="28" cy="-24" rx="50" ry="36" fill="#fff" opacity=".85"/></g>`).join('')}</g></g>
       <g id="h-loin">${loin}${fenetres}</g>
-      <rect x="-2000" y="${SOL - 40}" width="${W + 4000}" height="60" fill="#0D0920"/>
+      <rect class="trottoir" x="-2000" y="${SOL - 40}" width="${W + 4000}" height="60" fill="#0D0920"/>
       <g id="h-milieu">${milieu}</g>
       ${mall}
-      <rect x="-2000" y="${SOL}" width="${W + 4000}" height="400" fill="#0E0B1F"/>
+      <rect class="route" x="-2000" y="${SOL}" width="${W + 4000}" height="400" fill="#0E0B1F"/>
       <rect x="-2000" y="${SOL + 60}" width="${W + 4000}" height="4" fill="#2A2150"/>
-      ${Array.from({ length: 30 }, (_, i) => `<rect x="${-400 + i * 160}" y="${SOL + 100}" width="80" height="6" rx="3" fill="#3B3166" opacity=".6"/>`).join('')}
+      ${Array.from({ length: 30 }, (_, i) => `<rect x="${-400 + i * 160}" y="${SOL + 100}" width="80" height="6" rx="3" class="marquage" fill="#3B3166" opacity=".6"/>`).join('')}
       <ellipse id="h-halo-sol" cx="${BOX.x + BOX.w / 2}" cy="${SOL}" rx="420" ry="60" fill="url(#h-halo)" opacity="0"/>
       <ellipse id="h-halo-box" cx="${BOX.x + BOX.w / 2}" cy="${BOX.y + BOX.h / 2}" rx="360" ry="300" fill="url(#h-halo)" opacity="0"/>
       <image href="img/box.png" x="${BOX.x}" y="${BOX.y}" width="${BOX.w}" height="${BOX.h}"/>
@@ -98,6 +103,22 @@ function demarrer() {
   const imgs = [...dedans.querySelectorAll('img')], ambiance = $('.ambiance'), mots = [...racine.querySelectorAll('.mot-exp')];
 
   // textes : [début, fin] en progression
+  // ---- jour ou nuit, selon l'heure du visiteur (?heure=14 pour tester) ----
+  const JOURS = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
+  const forcee = new URLSearchParams(location.search).get('heure');
+  const ligne1 = racine.querySelector('[data-texte="heure"]'), ligne2 = racine.querySelector('[data-texte="humeur"]'), msg = racine.querySelector('[data-texte="message"]');
+  function moment() {
+    const d = new Date();
+    const h = forcee !== null && forcee !== '' ? Number(forcee) % 24 : d.getHours();
+    const jour = h >= 9 && h < 18;
+    racine.classList.toggle('en-journee', jour);
+    if (ligne1) ligne1.firstChild.textContent = `Abidjan, ${JOURS[d.getDay()]}, ${h}h.`;
+    if (ligne2) ligne2.innerHTML = jour ? 'Il fait <em>chaud</em>. Très chaud.' : 'La semaine a été <em>longue</em>.';
+    if (msg) msg.lastChild.textContent = jour ? 'Une pause au frais, Chill Box ? 🎤' : 'Ce soir, Chill Box ? 🎤';
+  }
+  moment();
+  setInterval(moment, 30000);
+
   const PLAGES = legendes.map(l => [Number(l.dataset.de), Number(l.dataset.a)]);
   const MOTS = mots.map(m => [Number(m.dataset.de), Number(m.dataset.a)]);
   const IMAGES = imgs.map(i => [Number(i.dataset.de), Number(i.dataset.a)]);

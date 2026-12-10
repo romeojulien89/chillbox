@@ -59,3 +59,26 @@
 
 /* sans animation demandée : on saute l'histoire */
 @media (prefers-reduced-motion: reduce) { .histoire { display: none; } }
+
+/* ============ JOUR (9h-18h) : la même ville sous le soleil ============ */
+.histoire svg.monde * { transition: fill 1.5s, stroke 1.5s, opacity 1.5s; }
+.histoire .ciel-jour, .histoire .soleil { opacity: 0; }
+.histoire.en-journee .ciel-jour, .histoire.en-journee .soleil { opacity: 1; }
+.histoire.en-journee .lune, .histoire.en-journee .etoile, .histoire.en-journee .lumiere-nuit, .histoire.en-journee .clignote { opacity: 0; animation: none; }
+.histoire.en-journee .imm1 { fill: #9C95C8; }
+.histoire.en-journee .imm2 { fill: #ADA7D4; }
+.histoire.en-journee .fen { fill: #E9F1FF; opacity: .45; }
+.histoire.en-journee .tronc { stroke: #7A5A3A; }
+.histoire.en-journee .palme { stroke: #2F8A4E; }
+.histoire.en-journee .poteau { fill: #4A4668; }
+.histoire.en-journee .facade { fill: #DCD5EE; }
+.histoire.en-journee .vitre { fill: #7FA9DC; opacity: .75; }
+.histoire.en-journee .trottoir { fill: #B9B3CF; }
+.histoire.en-journee .route { fill: #4B4762; }
+.histoire.en-journee .marquage { fill: #F2F2F2; opacity: .8; }
+.histoire.en-journee .h-legende { text-shadow: 0 2px 18px rgba(40,20,90,.55), 0 0 2px rgba(40,20,90,.6); }
+
+.histoire.en-journee, .histoire.en-journee .scene { background: #8FB8F2; }
+.histoire.en-journee .scene > .h-legende:not(.bas) { color: #1E1240; text-shadow: 0 0 18px rgba(255,255,255,.9), 0 0 4px rgba(255,255,255,.8); }
+.histoire.en-journee .scene > .h-legende:not(.bas) em { color: #5B23D0; }
+.histoire.en-journee .scene > .h-legende:not(.bas) small { color: #2B1B4D; }
