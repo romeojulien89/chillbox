@@ -20,3 +20,26 @@
   .compagnon .c-bulle { left: 54px; bottom: 140px; font-size: 13px; padding: 8px 12px; max-width: min(220px, 66vw); }
 }
 @media (prefers-reduced-motion: reduce) { .compagnon, .compagnon .c-bulle { transition: none; } }
+
+/* ============ ABIDJAN EN FOND DE CHAQUE SECTION ============ */
+.ville-fond { position: absolute; left: -10%; bottom: 0; width: 120%; height: clamp(130px, 22vw, 300px); z-index: 0; pointer-events: none; overflow: visible; }
+.bande > :not(.ville-fond), .pied-site > :not(.ville-fond) { position: relative; z-index: 1; }
+.ville-fond .vf-glisse { transition: transform .15s linear; }
+.nuit .ville-fond .monu, .nuit .ville-fond .imm1, .nuit .ville-fond .imm2, .pied-site .ville-fond .monu, .pied-site .ville-fond .imm1, .pied-site .ville-fond .imm2 { fill: #17122E; }
+.nuit .ville-fond .monu-clair, .pied-site .ville-fond .monu-clair { fill: #221A45; }
+.nuit .ville-fond .trait, .pied-site .ville-fond .trait { stroke: #2A2154; }
+.nuit .ville-fond .fen, .pied-site .ville-fond .fen { opacity: .25; }
+.nuit .ville-fond .vf-sol, .pied-site .ville-fond .vf-sol { fill: #17122E; }
+.clair .ville-fond .monu, .clair .ville-fond .imm1, .clair .ville-fond .imm2, .clair .ville-fond .vf-sol { fill: #E9E4F4; }
+.clair .ville-fond .monu-clair { fill: #E1DAF0; }
+.clair .ville-fond .trait { stroke: #DDD5EE; }
+.clair .ville-fond .fen { opacity: 0; }
+.ville-fond .drapeau { display: none; }
+.ville-fond .clignote { animation: clignote 1.6s steps(2) infinite; }
+@keyframes clignote { 50% { opacity: .15; } }
+
+/* passants : taxis orange, gbaka, vendeuse */
+.passant { position: fixed; left: 0; bottom: 2px; z-index: 24; pointer-events: none; transform-origin: 50% 50%; }
+.passant svg { width: 100%; height: auto; display: block; overflow: visible; filter: drop-shadow(0 0 1px rgba(255,255,255,.6)); }
+.passant.vendeuse svg { height: auto; }
+@media (prefers-reduced-motion: reduce) { .passant { display: none; } }

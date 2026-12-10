@@ -1,6 +1,7 @@
 // L'histoire au défilement : un personnage traverse Abidjan (de jour ou de nuit selon l'heure), retrouve ses amis
 // devant la Chill Box, la porte s'ouvre et on entre dans la cabine.
 import { personne, poser, membres, HEROS, AMIE, AMI } from './perso.js';
+import { horizon } from './abidjan.js';
 const racine = document.getElementById('histoire');
 if (racine && !matchMedia('(prefers-reduced-motion: reduce)').matches) demarrer();
 
@@ -25,14 +26,12 @@ function demarrer() {
   // ---------- décor ----------
   let ciel = '', loin = '', milieu = '', fenetres = '';
   for (let i = 0; i < 140; i++) ciel += `<circle class="etoile" cx="${(hasard() * 5200 - 400).toFixed(0)}" cy="${(hasard() * 420).toFixed(0)}" r="${(hasard() * 1.6 + .4).toFixed(1)}" fill="#fff" opacity="${(hasard() * .6 + .3).toFixed(2)}" style="--d:${(2 + hasard() * 4).toFixed(1)}s"/>`;
-  for (let x = -400; x < 5200;) {
-    const w = 60 + hasard() * 120, h = 120 + hasard() * 330, y = 720 - h;
-    loin += `<rect x="${x.toFixed(0)}" y="${y.toFixed(0)}" width="${w.toFixed(0)}" height="${h + 80}" class="${hasard() > .5 ? 'imm1' : 'imm2'}" fill="${hasard() > .5 ? '#140E2E' : '#18113A'}"/>`;
-    for (let fy = y + 14; fy < 700; fy += 22) for (let fx = x + 10; fx < x + w - 12; fx += 18)
-      if (hasard() > .72) fenetres += `<rect class="fen" x="${fx.toFixed(0)}" y="${fy.toFixed(0)}" width="8" height="10" fill="${hasard() > .3 ? '#FFD98A' : '#B79CFF'}" opacity="${(.35 + hasard() * .5).toFixed(2)}"/>`;
-    if (h > 380 && hasard() > .4) loin += `<rect x="${(x + w / 2 - 1).toFixed(0)}" y="${(y - 40).toFixed(0)}" width="2" height="40" fill="#140E2E"/><circle class="clignote" cx="${(x + w / 2).toFixed(0)}" cy="${(y - 42).toFixed(0)}" r="3" fill="#FF4D6D"/>`;
-    x += w + hasard() * 18;
-  }
+  // horizon d'Abidjan (monuments) posé sur la lagune Ébrié, avec son reflet
+  const HORIZON = 650;
+  loin = `<g id="h-horizon" transform="translate(0,${HORIZON})">${horizon()}</g>
+    <rect class="lagune" x="-1200" y="${HORIZON}" width="6000" height="${SOL - 40 - HORIZON + 4}" fill="#0A0B2E"/>
+    <use href="#h-horizon" transform="translate(0,${HORIZON}) scale(1,-.32) translate(0,${-HORIZON})" opacity=".22" class="reflet"/>
+    ${Array.from({ length: 40 }, () => `<rect class="vaguelette" x="${(hasard() * 4400 - 800).toFixed(0)}" y="${(HORIZON + 8 + hasard() * 76).toFixed(0)}" width="${(20 + hasard() * 60).toFixed(0)}" height="2" rx="1" fill="#B79CFF" opacity="${(.15 + hasard() * .3).toFixed(2)}" style="--d:${(2 + hasard() * 3).toFixed(1)}s"/>`).join('')}`;
   const palmier = x => `<g transform="translate(${x},${SOL})"><path class="tronc" d="M0 0 q-10 -120 8 -250" stroke="#0E0A1E" stroke-width="12" fill="none" stroke-linecap="round"/>
     ${[-150, -110, -60, -20, 30].map(a => `<path d="M8 -250 q${Math.cos(a * Math.PI / 180) * 60} ${Math.sin(a * Math.PI / 180) * 30 - 20} ${Math.cos(a * Math.PI / 180) * 110} ${Math.sin(a * Math.PI / 180) * 60 + 30}" class="palme" stroke="#0E0A1E" stroke-width="9" fill="none" stroke-linecap="round"/>`).join('')}</g>`;
   const lampadaire = x => `<g transform="translate(${x},${SOL})"><polygon class="lumiere-nuit" points="-70,0 70,0 14,-262 -14,-262" fill="url(#cone)" opacity=".55"/>
@@ -186,7 +185,7 @@ function demarrer() {
     const vers = doux(seg(p, .5, .62));
     cx = lerp(cx, CENTRE_PORTE.x, vers); cy = lerp(cy, CENTRE_PORTE.y, vers);
     camera.setAttribute('transform', `translate(${vw / 2},${vh / 2}) scale(${S * zoom}) translate(${-cx},${-cy})`);
-    el.loin.setAttribute('transform', `translate(${(cx - 1600) * .62},0)`);
+    el.loin.setAttribute('transform', `translate(${(cx - 1600) * .4},0)`);
     el.cielL.setAttribute('transform', `translate(${(cx - 1600) * .85},0)`);
     el.milieu.setAttribute('transform', `translate(${(cx - 1600) * .25},0)`);
     svg.style.opacity = 1 - seg(p, .68, .7);

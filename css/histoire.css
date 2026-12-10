@@ -82,3 +82,16 @@
 .histoire.en-journee .scene > .h-legende:not(.bas) { color: #1E1240; text-shadow: 0 0 18px rgba(255,255,255,.9), 0 0 4px rgba(255,255,255,.8); }
 .histoire.en-journee .scene > .h-legende:not(.bas) em { color: #5B23D0; }
 .histoire.en-journee .scene > .h-legende:not(.bas) small { color: #2B1B4D; }
+
+/* ============ ABIDJAN : monuments, lagune, drapeau ============ */
+.histoire .vaguelette { animation: vaguelette var(--d, 3s) ease-in-out infinite alternate; }
+@keyframes vaguelette { from { transform: translateX(-14px); opacity: .1; } to { transform: translateX(14px); } }
+.drapeau { transform-box: fill-box; transform-origin: 0 50%; animation: drapeau 2.4s ease-in-out infinite; }
+@keyframes drapeau { 50% { transform: skewY(4deg) scaleX(.94); } }
+.histoire.en-journee .monu { fill: #8E87C2; }
+.histoire.en-journee .monument.loin .monu { fill: #B3AEDA; }
+.histoire.en-journee .monu-clair { fill: #A8A2D4; }
+.histoire.en-journee .trait { stroke: #B6B0DE; }
+.histoire.en-journee .lagune { fill: #4F8AD0; }
+.histoire.en-journee .vaguelette { fill: #fff; }
+.histoire.en-journee .reflet { opacity: .3; }
