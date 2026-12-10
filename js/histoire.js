@@ -1,5 +1,6 @@
 // L'histoire au défilement : un personnage traverse Abidjan la nuit, retrouve ses amis
 // devant la Chill Box, la porte s'ouvre et on entre dans la cabine.
+import { personne, poser, membres, HEROS, AMIE, AMI } from './perso.js';
 const racine = document.getElementById('histoire');
 if (racine && !matchMedia('(prefers-reduced-motion: reduce)').matches) demarrer();
 
@@ -20,34 +21,6 @@ function demarrer() {
   const fondu = (p, a, b, m = .02) => Math.min(a <= 0 ? 1 : seg(p, a, a + m), 1 - seg(p, b - m, b));
   let graine = 7;
   const hasard = () => { graine = (graine * 16807) % 2147483647; return (graine - 1) / 2147483646; };
-
-  // ---------- personnages ----------
-  function personne(id, c) {
-    return `<g id="${id}">
-      <ellipse class="ombre" cx="0" cy="2" rx="34" ry="7" fill="#000" opacity=".45"/>
-      <g class="corps">
-        <g transform="translate(0,-195)"><g class="brasA"><rect x="-6" y="0" width="12" height="78" rx="6" fill="${c.haut2}"/><circle cx="0" cy="82" r="7" fill="${c.peau}"/></g></g>
-        <g transform="translate(0,-118)"><g class="jambeA"><rect x="-8" y="0" width="16" height="60" rx="7" fill="${c.bas2}"/>
-          <g class="molletA" transform="translate(0,56)"><rect x="-7" y="0" width="14" height="56" rx="6" fill="${c.bas2}"/><path d="M-9 50 h22 a6 6 0 0 1 0 12 h-22 z" fill="${c.chaussure2}"/></g></g></g>
-        ${c.tresses ? `<path d="M-14 -238 q-14 30 -6 70 q6 4 10 0 q-4 -40 8 -62 z" fill="${c.cheveux}"/>` : ''}
-        <rect x="-22" y="-206" width="44" height="94" rx="15" fill="${c.haut}"/>
-        ${c.motif ? `<path d="M-10 -180 l10 8 l10 -8 v14 h-20 z" fill="${c.motif}" opacity=".9"/>` : ''}
-        <rect x="-6" y="-214" width="12" height="12" rx="4" fill="${c.peau}"/>
-        <circle cx="3" cy="-230" r="18" fill="${c.peau}"/>
-        ${c.coiffure}
-        <circle cx="13" cy="-233" r="2" fill="#120B08"/>
-        <g transform="translate(0,-118)"><g class="jambeB"><rect x="-8" y="0" width="16" height="60" rx="7" fill="${c.bas}"/>
-          <g class="molletB" transform="translate(0,56)"><rect x="-7" y="0" width="14" height="56" rx="6" fill="${c.bas}"/><path d="M-9 50 h22 a6 6 0 0 1 0 12 h-22 z" fill="${c.chaussure}"/></g></g></g>
-        <g transform="translate(0,-195)"><g class="brasB"><rect x="-6" y="0" width="12" height="78" rx="6" fill="${c.haut}"/><circle cx="0" cy="82" r="7" fill="${c.peau}"/>
-          ${c.telephone ? `<g class="tel" opacity="0"><rect x="-6" y="82" width="12" height="20" rx="3" fill="#111"/><rect class="ecran" x="-4.5" y="84" width="9" height="16" rx="2" fill="#A23BFF"/></g>` : ''}</g></g>
-      </g></g>`;
-  }
-  const HEROS = { peau: '#6E4227', haut: '#5B32B5', haut2: '#432388', motif: '#B79CFF', bas: '#1F2A44', bas2: '#18203A', chaussure: '#F2F2F2', chaussure2: '#D8D8D8', cheveux: '#111',
-    coiffure: '<path d="M-15 -238 a19 19 0 0 1 37 -4 q-6 -6 -18 -6 q-10 0 -19 10 z" fill="#111"/><circle cx="-12" cy="-236" r="9" fill="#111"/>', telephone: true };
-  const AMIE = { peau: '#8A5532', haut: '#E8E1F5', haut2: '#C9C0DB', bas: '#2B1B4D', bas2: '#22163D', chaussure: '#A23BFF', chaussure2: '#7C2BC9', cheveux: '#1a0f0a', tresses: true,
-    coiffure: '<path d="M-16 -236 a19 19 0 0 1 38 -2 q-10 -10 -24 -6 q-8 3 -14 8 z" fill="#1a0f0a"/>' };
-  const AMI = { peau: '#4E2F1C', haut: '#1DC8FF', haut2: '#159ACB', bas: '#3A3A3A', bas2: '#2C2C2C', chaussure: '#111', chaussure2: '#222', cheveux: '#111',
-    coiffure: '<rect x="-16" y="-252" width="36" height="12" rx="6" fill="#0B0A12"/><rect x="10" y="-246" width="16" height="5" rx="2" fill="#0B0A12"/>' };
 
   // ---------- décor ----------
   let ciel = '', loin = '', milieu = '', fenetres = '';
@@ -119,24 +92,10 @@ function demarrer() {
   const svg = $('svg.monde'), camera = $('#h-camera');
   const el = { loin: $('#h-loin'), milieu: $('#h-milieu'), cielL: $('#h-ciel-l'), haloSol: $('#h-halo-sol'), haloBox: $('#h-halo-box'), enseigne: $('#h-enseigne'), logoGlow: $('#h-logo-glow'),
     porteZone: $('#h-porte-zone'), porte: $('#h-porte'), rayon: $('#h-porte-rayon'), heros: $('#h-heros'), amie: $('#h-amie'), ami: $('#h-ami') };
-  const membres = g => ({ corps: g.querySelector('.corps'), jA: g.querySelector('.jambeA'), jB: g.querySelector('.jambeB'), mA: g.querySelector('.molletA'), mB: g.querySelector('.molletB'),
-    bA: g.querySelector('.brasA'), bB: g.querySelector('.brasB'), tel: g.querySelector('.tel'), ombre: g.querySelector('.ombre') });
   const P = { heros: membres(el.heros), amie: membres(el.amie), ami: membres(el.ami) };
   const legendes = [...racine.querySelectorAll('.h-legende')];
   const bulle = $('.bulle'), flash = $('.flash'), dedans = $('.dedans'), fin = $('.fin'), progres = $('.progres'), indice = $('.indice');
   const imgs = [...dedans.querySelectorAll('img')], ambiance = $('.ambiance'), mots = [...racine.querySelectorAll('.mot-exp')];
-
-  // pose d'un personnage : phase de marche (0 = immobile), bras levé pour le téléphone, coucou
-  function poser(m, { phase = 0, marche = 0, tel = 0, coucou = 0, t = 0 }) {
-    const a = Math.sin(phase) * 26 * marche, genou = k => Math.max(0, k) * 38 * marche;
-    m.jA.setAttribute('transform', `rotate(${a})`); m.jB.setAttribute('transform', `rotate(${-a})`);
-    m.mA.setAttribute('transform', `translate(0,56) rotate(${genou(-Math.sin(phase))})`); m.mB.setAttribute('transform', `translate(0,56) rotate(${genou(Math.sin(phase))})`);
-    m.bA.setAttribute('transform', `rotate(${-a * .8})`);
-    const brasB = coucou ? -150 + Math.sin(t * 9) * 22 * coucou : lerp(a * .8, -62, tel);
-    m.bB.setAttribute('transform', `rotate(${brasB})`);
-    m.corps.setAttribute('transform', `translate(0,${-Math.abs(Math.sin(phase)) * 5 * marche})`);
-    if (m.tel) m.tel.setAttribute('opacity', tel.toFixed(2));
-  }
 
   // textes : [début, fin] en progression
   const PLAGES = legendes.map(l => [Number(l.dataset.de), Number(l.dataset.a)]);
