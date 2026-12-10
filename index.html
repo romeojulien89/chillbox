@@ -28,6 +28,7 @@
 <link rel="stylesheet" href="css/style.css">
 <link rel="stylesheet" href="css/site.css">
 <link rel="stylesheet" href="css/anim.css">
+<link rel="stylesheet" href="css/histoire.css">
 </head>
 <body class="site">
 <div id="bandeau-demo" class="bandeau-demo cache">Mode démo : les réservations restent dans ce navigateur.</div>
@@ -39,8 +40,44 @@
   <a class="btn btn-principal" href="#reserver">Réserver</a>
 </nav>
 
+<!-- ============ L'HISTOIRE : on entre dans la box en défilant ============ -->
+<section class="histoire" id="histoire" aria-label="Entrer dans la Chill Box">
+  <div class="scene">
+    <div class="progres"></div>
+    <a class="passer" href="#accueil">Passer l'intro</a>
+    <div class="indice"><i></i>Défilez pour entrer</div>
+    <div class="h-legende" data-de="0" data-a=".07">Abidjan, vendredi, 21h.<small>Défilez pour entrer dans l'histoire.</small></div>
+    <div class="h-legende" data-de=".08" data-a=".16">La semaine a été <em>longue</em>.</div>
+    <div class="h-legende bas" data-de=".18" data-a=".3">Un message tombe…</div>
+    <div class="h-legende" data-de=".3" data-a=".38">Direction <em>la Chill Box</em>.</div>
+    <div class="h-legende" data-de=".4" data-a=".49">Ils sont déjà là.</div>
+    <div class="h-legende" data-de=".5" data-a=".58">Une porte. <em>Un autre monde.</em></div>
+    <div class="bulle"><b>Les potes</b>Ce soir, Chill Box ? 🎤</div>
+    <div class="flash"></div>
+    <div class="dedans">
+      <img src="img/salon.jpg" alt="" data-de=".68" data-a=".81" loading="lazy">
+      <img src="img/karaoke.jpg" alt="" data-de=".8" data-a=".87" loading="lazy">
+      <img src="img/jeu.jpg" alt="" data-de=".86" data-a=".92" loading="lazy">
+      <img src="img/cinema.jpg" alt="" data-de=".91" data-a=".96" loading="lazy">
+      <img src="img/salon.jpg" alt="" data-de=".95" data-a="1.2" loading="lazy">
+      <div class="ambiance"></div><div class="vignette"></div><div class="grain"></div>
+      <div class="h-legende" data-de=".71" data-a=".79">Porte fermée.<br>Le monde <em>s'arrête</em>.</div>
+      <div class="mot-exp" data-de=".81" data-a=".865">Chantez.<span>Karaoké</span></div>
+      <div class="mot-exp" data-de=".865" data-a=".915">Jouez.<span>Jeu</span></div>
+      <div class="mot-exp" data-de=".915" data-a=".955">Regardez.<span>Cinéma</span></div>
+    </div>
+    <div class="fin">
+      <div>
+        <img src="img/logo.png" alt="Chill Box by Screen Light">
+        <h2>Bienvenue dans <em>votre</em> Chill Box</h2>
+        <div class="actions"><a class="btn btn-principal" href="#reserver">Réserver ma box</a><a class="btn btn-ligne" href="#accueil">Continuer la visite</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ ACCUEIL ============ -->
-<header class="accueil clair">
+<header class="accueil clair" id="accueil">
   <div class="particules" aria-hidden="true"></div>
   <div class="enveloppe grille">
     <div class="scene-play">
@@ -196,7 +233,7 @@
         <h2 style="margin:0">Disponibilités</h2>
         <div class="dispo-nav"><button type="button" id="d-avant" aria-label="Semaine précédente">‹</button><span id="d-titre"></span><button type="button" id="d-apres" aria-label="Semaine suivante">›</button></div>
       </div>
-      <div class="legende"><span><i class="l-libre"></i>Libre</span><span><i class="l-pris"></i>Réservé</span><span><i class="l-ferme"></i>Passé</span></div>
+      <div class="h-legende"><span><i class="l-libre"></i>Libre</span><span><i class="l-pris"></i>Réservé</span><span><i class="l-ferme"></i>Passé</span></div>
       <div class="dispo-grille" id="dispo-grille"><div class="vide">Chargement…</div></div>
       <p class="note" style="margin:12px 0 0">Touchez une heure libre pour réserver directement à ce moment-là.</p>
     </div>
@@ -338,5 +375,6 @@
 </footer>
 <script type="module" src="js/reserver.js"></script>
 <script type="module" src="js/anim.js"></script>
+<script type="module" src="js/histoire.js"></script>
 </body>
 </html>
